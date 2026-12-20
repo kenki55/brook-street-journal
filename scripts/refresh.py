@@ -57,6 +57,8 @@ def fetch(feed):
                 link = e.get("link")
                 if google and " - " in title:
                     title = title.rsplit(" - ", 1)[0].strip()   # drop the " - Outlet" tail
+                    if title.startswith("-"):                     # Google sometimes loses the headline
+                        continue
                 if not title or not link or link in seen:
                     continue
                 seen.add(link)
@@ -100,6 +102,8 @@ def main():
     links = {i["link"]: i for i in items}
     for c in out["top"]:
         print(f"  TOP {len(c['outlets'])} outlets: {links[c['lead']]['title'][:90]}")
+        for l in c["links"][1:6]:
+            print(f"        {links[l]['source']}: {links[l]['title'][:80]}")
 
 
 if __name__ == "__main__":
