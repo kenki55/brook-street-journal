@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T21:44:45+00:00",
+ "generated": "2026-12-20T21:45:56+00:00",
  "feeds": [
   {
    "source": "BBC Business",
@@ -259,6 +259,13 @@
    "ok": true,
    "count": 10,
    "url": "https://mexiconewsdaily.com/feed/"
+  },
+  {
+   "source": "IFLScience",
+   "topic": "science",
+   "ok": true,
+   "count": 6,
+   "url": "https://news.google.com/rss/search?q=site%3Aiflscience.com%20when%3A2d&hl=en-US&gl=US&ceid=US:en"
   },
   {
    "source": "Nature",
