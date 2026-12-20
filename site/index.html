@@ -1,0 +1,461 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Brook Street Journal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Old+Standard+TT:wght@700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<style>
+/* Layout: broadcast desk. Masthead with three home clocks, a running ticker, a sticky channel rail,
+   then either a desk overview (latest + one block per channel) or a single channel's full feed. */
+:root {
+  --bg: #eef1f4;          /* cold morning snow-shadow */
+  --surface: #ffffff;
+  --ink: #142029;
+  --muted: #5a6b78;
+  --line: #d5dce2;
+  --accent: #1f4fd1;      /* cobalt */
+  --accent-soft: #e3eafc;
+  --live: #d22d3d;
+  --ticker-bg: #142029;
+  --ticker-fg: #eef1f4;
+  --visited: #8796a2;
+  --font-display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --font-nameplate: "Old Standard TT", "Times New Roman", Georgia, serif;
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d151c; --surface: #15212b; --ink: #e6ecf1; --muted: #93a3b0; --line: #26343f;
+    --accent: #7ea2ff; --accent-soft: #1c2a4a; --live: #ff5d6b; --ticker-bg: #05090d; --ticker-fg: #e6ecf1;
+    --visited: #66778a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d151c; --surface: #15212b; --ink: #e6ecf1; --muted: #93a3b0; --line: #26343f;
+  --accent: #7ea2ff; --accent-soft: #1c2a4a; --live: #ff5d6b; --ticker-bg: #05090d; --ticker-fg: #e6ecf1;
+  --visited: #66778a; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 15px; line-height: 1.5;
+}
+a { color: inherit; }
+.wrap {
+  max-width: 1240px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Masthead */
+.mast { padding-block: 22px 14px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 28px; }
+.brand { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.brand h1 {
+  margin: 0; font-family: var(--font-nameplate); font-weight: 700; font-size: clamp(32px, 5.6vw, 50px);
+  line-height: 1; letter-spacing: -.005em;
+}
+.onair {
+  display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 12px;
+  color: var(--muted); letter-spacing: .04em;
+}
+.onair i { width: 8px; height: 8px; border-radius: 50%; background: var(--live); display: inline-block; }
+.onair.stale i { background: var(--muted); }
+@media (prefers-reduced-motion: no-preference) { .onair:not(.stale) i { animation: pulse 2s ease-in-out infinite; } }
+@keyframes pulse { 50% { opacity: .35; } }
+
+.clocks { display: flex; gap: 22px; flex-wrap: wrap; }
+.clock { display: grid; gap: 0; }
+.clock b { font-family: var(--font-mono); font-weight: 500; font-size: 20px; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.clock small { font-family: var(--font-display); font-weight: 600; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+/* Ticker */
+.ticker { background: var(--ticker-bg); color: var(--ticker-fg); overflow: hidden; }
+.ticker .wrap { display: flex; align-items: stretch; gap: 0; }
+.ticker-label {
+  flex: none; font-family: var(--font-display); font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  background: var(--live); color: #fff; padding: 7px 12px; font-size: 14px;
+}
+.ticker-track { flex: 1; min-width: 0; overflow: hidden; position: relative; }
+.ticker-run { display: inline-flex; gap: 40px; white-space: nowrap; padding: 7px 0 7px 18px; font-size: 14px; }
+.ticker-run a { text-decoration: none; }
+.ticker-run a:hover { text-decoration: underline; }
+.ticker-run em { font-style: normal; font-family: var(--font-display); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; opacity: .65; margin-right: 8px; }
+@media (prefers-reduced-motion: no-preference) {
+  .ticker-run.moving { animation: run var(--dur, 120s) linear infinite; }
+  .ticker-track:hover .ticker-run { animation-play-state: paused; }
+}
+@keyframes run { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .ticker-track { overflow-x: auto; } }
+
+/* Channel rail */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.rail { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+.rail .wrap { display: flex; gap: 12px; align-items: center; padding-block: 10px; }
+.chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; }
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  font: 600 15px/1 var(--font-display); letter-spacing: .06em; text-transform: uppercase;
+  padding: 8px 12px; border-radius: 4px; cursor: pointer; display: inline-flex; gap: 7px; align-items: baseline;
+}
+.chip sup { font-family: var(--font-mono); font-size: 11px; font-weight: 400; color: var(--muted); letter-spacing: 0; top: 0; }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.chip[aria-pressed="true"] sup { color: inherit; opacity: .8; }
+.chip:focus-visible, .tool:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.search {
+  flex: none; width: 190px; max-width: 40vw; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  border-radius: 4px; padding: 8px 10px; font: 14px var(--font-body);
+}
+
+.langs { flex: none; display: flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.langs button { background: var(--surface); color: var(--muted); border: 0; border-left: 1px solid var(--line); font: 500 12px var(--font-mono); padding: 8px 8px; cursor: pointer; text-transform: uppercase; }
+.langs button:first-child { border-left: 0; }
+.langs button[aria-pressed="true"] { background: var(--accent-soft); color: var(--ink); }
+.langs button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+@media (max-width: 640px) { .rail .wrap { flex-wrap: wrap; } .chips { flex-basis: 100%; } .search { flex: 1; width: auto; max-width: none; } }
+
+/* Main */
+main { padding-block: 22px 40px; display: grid; gap: 34px; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 2px solid var(--ink); padding-bottom: 4px; margin-bottom: 4px; }
+.section-head h2 { margin: 0; font: 700 22px/1.1 var(--font-display); letter-spacing: .06em; text-transform: uppercase; }
+.section-head .meta { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.more { background: none; border: 0; color: var(--accent); font: 600 14px var(--font-display); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; padding: 4px 0; }
+
+/* Latest strip: lead + secondary */
+.latest { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 0 32px; align-items: start; }
+.lead { padding-block: 14px; }
+.lead .story-title { font-size: clamp(22px, 3vw, 30px); line-height: 1.18; font-weight: 600; letter-spacing: -.01em; }
+.lead .story-sum { font-size: 16px; }
+.latest-side { display: grid; align-content: start; }
+.reach { font-family: var(--font-mono); font-size: 11px; font-weight: 500; color: var(--surface); background: var(--accent); border-radius: 3px; padding: 1px 6px; }
+.coverage { font-size: 13px; color: var(--muted); }
+.coverage summary { cursor: pointer; width: fit-content; max-width: 100%; }
+.coverage summary:hover { color: var(--accent); }
+.coverage summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.coverage ul { list-style: none; margin: 8px 0 2px; padding: 0 0 0 12px; border-left: 2px solid var(--line); display: grid; gap: 7px; }
+.coverage li { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; }
+.coverage li .src { font-family: var(--font-display); font-weight: 600; font-size: 12.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink); }
+.coverage li a { color: var(--ink); text-decoration: none; min-width: 0; }
+.coverage li a:hover { color: var(--accent); text-decoration: underline; }
+@media (max-width: 760px) { .latest { grid-template-columns: minmax(0, 1fr); } }
+
+.story { display: grid; align-content: start; gap: 4px; padding-block: 12px; border-bottom: 1px solid var(--line); min-width: 0; }
+.story:last-child { border-bottom: 0; }
+.story-meta { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; font-size: 12px; color: var(--muted); }
+.story-meta .src { font-family: var(--font-display); font-weight: 600; font-size: 13px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink); }
+.story-meta .topic { color: var(--accent); font-family: var(--font-display); font-weight: 600; font-size: 13px; letter-spacing: .07em; text-transform: uppercase; }
+.story-meta time { font-family: var(--font-mono); font-size: 11.5px; }
+.lang { font-family: var(--font-mono); font-size: 10.5px; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; text-transform: uppercase; }
+.story-title { font-family: var(--font-serif); font-weight: 600; font-size: 17.5px; line-height: 1.28; text-decoration: none; text-wrap: pretty; }
+.story-title:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.story.read .story-title { color: var(--visited); font-weight: 500; }
+.story-sum { margin: 0; color: var(--muted); font-size: 14px; max-width: 68ch; }
+.fresh { color: var(--live); font-weight: 500; }
+
+/* Desk grid of channel blocks */
+.desk { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 32px; }
+@media (max-width: 1020px) { .desk { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .desk { grid-template-columns: minmax(0, 1fr); } .search { width: 130px; } }
+.block .story-sum { display: none; }
+.block .story:first-of-type .story-sum { display: block; }
+
+/* Channel view */
+.channel { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 32px; align-items: start; }
+.channel-side { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 74px); display: grid; gap: 10px; font-size: 13px; }
+.channel-side h3 { margin: 0; font: 700 15px var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.srcs { display: grid; gap: 6px; }
+.srcs label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.srcs label span:last-child { margin-left: auto; font-family: var(--font-mono); color: var(--muted); font-size: 12px; }
+@media (max-width: 860px) { .channel { grid-template-columns: minmax(0, 1fr); } .channel-side { position: static; order: -1; } .srcs { display: flex; flex-wrap: wrap; gap: 6px 16px; } .srcs label span:last-child { margin-left: 0; } }
+
+.empty { padding: 30px 0; color: var(--muted); }
+.toolbar { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; font-size: 13px; color: var(--muted); }
+.tool { background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 4px; padding: 5px 10px; font: 13px var(--font-body); cursor: pointer; }
+.tool:hover { border-color: var(--accent); }
+
+footer { border-top: 1px solid var(--line); padding-block: 18px 34px; font-size: 12.5px; color: var(--muted); display: grid; gap: 8px; }
+footer details summary { cursor: pointer; }
+.feedlist { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; font-family: var(--font-mono); font-size: 11.5px; }
+.feedlist .bad { color: var(--live); }
+</style>
+
+<header>
+  <div class="wrap mast">
+    <div class="brand">
+      <h1>Brook Street <span>Journal</span></h1>
+      <span class="onair" id="onair"><i></i><span id="updated">Loading the news…</span></span>
+    </div>
+    <div class="clocks" aria-label="Local times">
+      <div class="clock"><b id="c-den">--:--</b><small>Summit County</small></div>
+      <div class="clock"><b id="c-mex">--:--</b><small>Mexico City</small></div>
+      <div class="clock"><b id="c-ber">--:--</b><small>Berlin</small></div>
+    </div>
+  </div>
+  <div class="ticker" aria-label="Latest headlines">
+    <div class="wrap">
+      <div class="ticker-label">Latest</div>
+      <div class="ticker-track"><div class="ticker-run" id="ticker"></div></div>
+    </div>
+  </div>
+</header>
+
+<nav class="rail" aria-label="Channels">
+  <div class="wrap">
+    <div class="chips" id="chips" role="toolbar"></div>
+    <div class="langs" id="langs" role="group" aria-label="Languages"></div>
+    <input class="search" id="q" type="search" placeholder="Search headlines" aria-label="Search headlines">
+  </div>
+</nav>
+
+<main class="wrap" id="main">
+  <p class="empty">Loading headlines…</p>
+</main>
+
+<footer class="wrap">
+  <div>Headlines and short summaries come from each outlet's public RSS feed and link to the original story. They refresh automatically every three hours, wherever you are.</div>
+  <details><summary id="feedsum">Sources</summary><div class="feedlist" id="feedlist"></div></details>
+</footer>
+
+<script>
+const TOPICS = [
+  { id: "world",   name: "World" },
+  { id: "us",      name: "U.S." },
+  { id: "economy", name: "Economy" },
+  { id: "markets", name: "Markets" },
+  { id: "tech",    name: "Tech & AI" },
+  { id: "gadgets", name: "Gadgets" },
+  { id: "science", name: "Science" },
+  { id: "space",   name: "Space" },
+  { id: "gaming",  name: "Gaming" },
+  { id: "mexico",  name: "Mexico" },
+  { id: "germany", name: "Germany" },
+  { id: "suriname", name: "Suriname" },
+  { id: "japan",   name: "Japan" },
+  { id: "local",   name: "Summit County" },
+];
+const TOPIC_NAME = Object.fromEntries(TOPICS.map(t => [t.id, t.name]));
+const state = { data: null, view: "desk", q: "", hiddenSrc: new Set(), read: new Set() };
+
+try { state.read = new Set(JSON.parse(localStorage.getItem("tw-read") || "[]")); } catch (e) {}
+function markRead(link) {
+  state.read.add(link);
+  try { localStorage.setItem("tw-read", JSON.stringify([...state.read].slice(-600))); } catch (e) {}
+}
+
+/* Clocks */
+const fmt = tz => new Intl.DateTimeFormat([], { hour: "2-digit", minute: "2-digit", timeZone: tz });
+const clocks = [["c-den", fmt("America/Denver")], ["c-mex", fmt("America/Mexico_City")], ["c-ber", fmt("Europe/Berlin")]];
+function tick() { const n = new Date(); for (const [id, f] of clocks) document.getElementById(id).textContent = f.format(n); }
+tick(); setInterval(tick, 15000);
+
+/* Helpers */
+function ago(iso) {
+  if (!iso) return "";
+  const m = Math.round((Date.now() - new Date(iso)) / 60000);
+  if (m < 1) return "just now";
+  if (m < 60) return m + " min ago";
+  const h = Math.round(m / 60);
+  if (h < 24) return h + " h ago";
+  const d = Math.round(h / 24);
+  return d === 1 ? "yesterday" : d + " days ago";
+}
+function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === "class") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null && k !== "") e.append(k);
+  return e;
+}
+const LANGS = [["en", "English"], ["de", "Deutsch"], ["es", "Español"], ["nl", "Nederlands"]];
+const LANG_NAME = Object.fromEntries(LANGS);
+state.langs = new Set(LANGS.map(l => l[0]));
+try {
+  const l = JSON.parse(localStorage.getItem("tw-langs") || "null");
+  if (Array.isArray(l) && l.length) { state.langs = new Set(l); if (!l.includes("nl")) state.langs.add("nl"); }
+} catch (e) {}
+function renderLangs() {
+  document.getElementById("langs").replaceChildren(...LANGS.map(([code, name]) =>
+    el("button", { type: "button", title: name, "aria-pressed": String(state.langs.has(code)), onclick: () => {
+      if (state.langs.has(code)) { if (state.langs.size > 1) state.langs.delete(code); } else state.langs.add(code);
+      try { localStorage.setItem("tw-langs", JSON.stringify([...state.langs])); } catch (e) {}
+      renderLangs(); render(); if (state.data) renderTicker();
+    } }, code)));
+}
+renderLangs();
+function matches(it) {
+  if (!state.langs.has(it.lang)) return false;
+  if (state.hiddenSrc.has(it.source)) return false;
+  if (!state.q) return true;
+  const s = (it.title + " " + it.summary + " " + it.source).toLowerCase();
+  return state.q.split(/\s+/).every(w => s.includes(w));
+}
+function storyEl(it, { showTopic = false } = {}) {
+  const fresh = it.published && (Date.now() - new Date(it.published)) < 3600e3;
+  const a = el("a", { class: "story-title", href: it.link, target: "_blank", rel: "noopener", onclick: () => { markRead(it.link); a.closest(".story").classList.add("read"); } }, it.title);
+  return el("article", { class: "story" + (state.read.has(it.link) ? " read" : "") },
+    el("div", { class: "story-meta" },
+      showTopic ? el("span", { class: "topic" }, TOPIC_NAME[it.topic] || it.topic) : null,
+      el("span", { class: "src" }, it.source),
+      it.lang !== "en" ? el("span", { class: "lang", title: LANG_NAME[it.lang] || it.lang }, it.lang) : null,
+      it.published ? el("time", { datetime: it.published, class: fresh ? "fresh" : null, title: new Date(it.published).toLocaleString() }, ago(it.published)) : null
+    ),
+    a,
+    it.summary ? el("p", { class: "story-sum" }, it.summary) : null
+  );
+}
+
+/* Rail */
+function renderChips() {
+  const items = state.data ? state.data.items : [];
+  const counts = {};
+  for (const it of items) if (matches(it)) counts[it.topic] = (counts[it.topic] || 0) + 1;
+  const total = Object.values(counts).reduce((a, b) => a + b, 0);
+  const chip = (id, name, n) => el("button", { class: "chip", type: "button", "aria-pressed": String(state.view === id), onclick: () => go(id) }, name, n != null ? el("sup", {}, String(n)) : null);
+  const box = document.getElementById("chips");
+  box.replaceChildren(chip("desk", "All desks", total), ...TOPICS.map(t => chip(t.id, t.name, counts[t.id] || 0)));
+  const on = box.querySelector('[aria-pressed="true"]');
+  if (on) on.scrollIntoView({ block: "nearest", inline: "nearest" });
+}
+
+/* Views */
+function renderDesk(main) {
+  const items = state.data.items.filter(matches);
+  if (!items.length) { main.append(el("p", { class: "empty" }, "No headlines match “" + state.q + "”.")); return; }
+  // Right now: the stories the most outlets are running (grouped by the refresh script),
+  // limited to what the current language/source/search filters allow.
+  const visible = new Map(items.map(i => [i.link, i]));
+  const shown = new Set();
+  const top = [];
+  for (const c of state.data.top || []) {
+    const members = c.links.map(l => visible.get(l)).filter(Boolean);
+    const outlets = new Set(members.map(i => i.source));
+    if (outlets.size < 2) continue;
+    const lead = visible.get(c.lead) || members.find(i => i.lang === "en") || members[0];
+    top.push({ lead, members, outlets: outlets.size });
+    members.forEach(i => shown.add(i.link));
+    if (top.length === 6) break;
+  }
+  let label = "most-covered stories";
+  if (!top.length) {   // nothing big enough to group: fall back to the newest story from each desk
+    label = "newest from each desk";
+    const seen = new Set();
+    for (const it of items) {
+      if (!seen.has(it.topic)) { seen.add(it.topic); top.push({ lead: it, members: [it], outlets: 1 }); shown.add(it.link); }
+      if (top.length === 6) break;
+    }
+  }
+  const topEl = (t, isLead) => {
+    const s = storyEl(t.lead, { showTopic: true });
+    if (isLead) s.classList.add("lead");
+    if (t.outlets > 1) {
+      const others = t.members.filter(i => i !== t.lead);
+      s.querySelector(".story-meta").prepend(el("span", { class: "reach", title: t.outlets + " outlets are running this story" }, t.outlets + " outlets"));
+      s.append(el("details", { class: "coverage", open: isLead || null },
+        el("summary", {}, "Coverage from " + [...new Set(others.map(i => i.source))].slice(0, isLead ? 6 : 3).join(", ") + (t.outlets - 1 > (isLead ? 6 : 3) ? " and more" : "")),
+        el("ul", {}, others.map(i => el("li", {},
+          el("span", { class: "src" }, i.source),
+          i.lang !== "en" ? el("span", { class: "lang" }, i.lang) : null,
+          el("a", { href: i.link, target: "_blank", rel: "noopener", onclick: () => markRead(i.link) }, i.title))))
+      ));
+    }
+    return s;
+  };
+  main.append(el("section", {},
+    el("div", { class: "section-head" }, el("h2", {}, "Right now"), el("span", { class: "meta" }, label)),
+    el("div", { class: "latest" }, topEl(top[0], true), el("div", { class: "latest-side" }, top.slice(1).map(t => topEl(t, false))))
+  ));
+  const desk = el("div", { class: "desk" });
+  for (const t of TOPICS) {
+    const list = items.filter(i => i.topic === t.id && !shown.has(i.link)).slice(0, 5);
+    if (!list.length) continue;
+    const n = items.filter(i => i.topic === t.id).length;
+    desk.append(el("section", { class: "block" },
+      el("div", { class: "section-head" }, el("h2", {}, t.name), el("button", { class: "more", type: "button", onclick: () => go(t.id) }, "All " + n + " →")),
+      list.map(it => storyEl(it))
+    ));
+  }
+  main.append(desk);
+}
+
+function renderChannel(main, topic) {
+  const all = state.data.items.filter(i => i.topic === topic);
+  const list = all.filter(matches);
+  const sources = [...new Set(all.map(i => i.source))];
+  const side = el("aside", { class: "channel-side" },
+    el("h3", {}, "Sources"),
+    el("div", { class: "srcs" }, sources.map(s => {
+      const id = "src-" + s.replace(/\W+/g, "-").toLowerCase();
+      const box = el("input", { type: "checkbox", id, checked: !state.hiddenSrc.has(s) || null, onchange: e => { e.target.checked ? state.hiddenSrc.delete(s) : state.hiddenSrc.add(s); saveHidden(); render(); } });
+      return el("label", { for: id }, box, el("span", {}, s), el("span", {}, String(all.filter(i => i.source === s).length)));
+    }))
+  );
+  const col = el("section", {},
+    el("div", { class: "section-head" }, el("h2", {}, TOPIC_NAME[topic]), el("span", { class: "meta" }, list.length + " stories")),
+    list.length ? list.map(it => storyEl(it)) : el("p", { class: "empty" }, state.q ? "No headlines here match “" + state.q + "”." : "No stories from the selected sources.")
+  );
+  main.append(el("div", { class: "channel" }, col, side));
+}
+
+function saveHidden() { try { localStorage.setItem("tw-hidden", JSON.stringify([...state.hiddenSrc])); } catch (e) {} }
+try { state.hiddenSrc = new Set(JSON.parse(localStorage.getItem("tw-hidden") || "[]")); } catch (e) {}
+
+function render() {
+  renderChips();
+  const main = document.getElementById("main");
+  main.replaceChildren();
+  if (!state.data) return;
+  if (state.view === "desk") renderDesk(main); else renderChannel(main, state.view);
+}
+
+function go(view) {
+  state.view = TOPIC_NAME[view] ? view : "desk";
+  const h = state.view === "desk" ? "" : "#" + state.view;
+  if (location.hash !== h) history.replaceState(null, "", h || location.pathname + location.search);
+  render();
+  window.scrollTo({ top: 0 });
+}
+window.addEventListener("hashchange", () => go(location.hash.slice(1)));
+
+let qTimer;
+document.getElementById("q").addEventListener("input", e => {
+  clearTimeout(qTimer);
+  qTimer = setTimeout(() => { state.q = e.target.value.trim().toLowerCase(); render(); }, 150);
+});
+
+function renderTicker() {
+  const run = document.getElementById("ticker");
+  const top = state.data.items.filter(i => state.langs.has(i.lang)).slice(0, 14);
+  const one = () => top.map(it => el("span", {}, el("em", {}, TOPIC_NAME[it.topic]), el("a", { href: it.link, target: "_blank", rel: "noopener" }, it.title)));
+  run.replaceChildren(...one(), ...one());   // doubled so the loop is seamless
+  run.style.setProperty("--dur", Math.max(60, top.length * 9) + "s");
+  run.classList.add("moving");
+}
+
+function renderStatus() {
+  const d = state.data;
+  const hrs = (Date.now() - new Date(d.generated)) / 3600e3;
+  document.getElementById("updated").textContent = "Updated " + ago(d.generated) + " · " + new Date(d.generated).toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" });
+  document.getElementById("onair").classList.toggle("stale", hrs > 6);
+  const ok = d.feeds.filter(f => f.ok).length;
+  document.getElementById("feedsum").textContent = "Sources: " + ok + " of " + d.feeds.length + " feeds answered on the last refresh";
+  document.getElementById("feedlist").replaceChildren(...d.feeds.map(f =>
+    el("span", { class: f.ok ? null : "bad" }, f.source + " (" + (TOPIC_NAME[f.topic] || f.topic) + ")" + (f.ok ? " · " + f.count : " · failed"))));
+}
+
+fetch("news.json", { cache: "no-store" })
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(d => { state.data = d; renderTicker(); renderStatus(); go(location.hash.slice(1)); setInterval(() => { renderStatus(); }, 60000); })
+  .catch(() => {
+    document.getElementById("updated").textContent = "News unavailable";
+    document.getElementById("main").replaceChildren(el("p", { class: "empty" }, "The headline file didn't load. Reopen the page in a minute; if it keeps failing, ask Claude to check the refresh job."));
+  });
+renderChips();
+</script>
+
+</body></html>
