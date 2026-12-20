@@ -566,7 +566,8 @@
   "source": "Waterkant",
   "lang": "nl",
   "urls": [
-   "https://www.waterkant.net/feed/"
+   "https://www.waterkant.net/feed/",
+   "https://news.google.com/rss/search?q=site%3Awaterkant.net%20when%3A2d&hl=en-US&gl=US&ceid=US:en"
   ]
  },
  {
@@ -574,7 +575,8 @@
   "source": "Japan Today",
   "lang": "en",
   "urls": [
-   "https://japantoday.com/feed"
+   "https://japantoday.com/feed",
+   "https://news.google.com/rss/search?q=site%3Ajapantoday.com%20when%3A2d&hl=en-US&gl=US&ceid=US:en"
   ]
  },
  {

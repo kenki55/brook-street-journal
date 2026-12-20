@@ -97,6 +97,9 @@ def main():
     for f in status:
         if not f["ok"]:
             print(f"  FAILED {f['source']} ({f['topic']}): {f['error']}")
+    links = {i["link"]: i for i in items}
+    for c in out["top"]:
+        print(f"  TOP {len(c['outlets'])} outlets: {links[c['lead']]['title'][:90]}")
 
 
 if __name__ == "__main__":
