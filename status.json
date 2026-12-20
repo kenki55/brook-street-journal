@@ -1,0 +1,521 @@
+{
+ "generated": "2026-12-20T21:42:13+00:00",
+ "feeds": [
+  {
+   "source": "BBC Business",
+   "topic": "economy",
+   "ok": true,
+   "count": 12,
+   "url": "https://feeds.bbci.co.uk/news/business/rss.xml"
+  },
+  {
+   "source": "CNBC Economy",
+   "topic": "economy",
+   "ok": true,
+   "count": 12,
+   "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258"
+  },
+  {
+   "source": "Handelsblatt",
+   "topic": "economy",
+   "ok": true,
+   "count": 12,
+   "url": "https://www.handelsblatt.com/contentexport/feed/schlagzeilen"
+  },
+  {
+   "source": "NPR Economy",
+   "topic": "economy",
+   "ok": true,
+   "count": 10,
+   "url": "https://feeds.npr.org/1017/rss.xml"
+  },
+  {
+   "source": "The Guardian",
+   "topic": "economy",
+   "ok": true,
+   "count": 12,
+   "url": "https://www.theguardian.com/business/economics/rss"
+  },
+  {
+   "source": "CNET",
+   "topic": "gadgets",
+   "ok": true,
+   "count": 12,
+   "url": "https://www.cnet.com/rss/news/"
+  },
+  {
+   "source": "Engadget",
+   "topic": "gadgets",
+   "ok": true,
+   "count": 12,
+   "url": "https://www.engadget.com/rss.xml"
+  },
+  {
+   "source": "Gizmodo",
+   "topic": "gadgets",
+   "ok": true,
+   "count": 12,
+   "url": "https://gizmodo.com/feed"
+  },
+  {
+   "source": "Tom's Guide",
+   "topic": "gadgets",
+   "ok": true,
+   "count": 12,
+   "url": "https://www.tomsguide.com/feeds/all"
+  },
+  {
+   "source": "Wired",
+   "topic": "gadgets",
+   "ok": true,
+   "count": 12,
+   "url": "https://www.wired.com/feed/category/gear/latest/rss"
+  },
+  {
+   "source": "Xataka",
+   "topic": "gadgets",
+   "ok": true,
+   "count": 12,
+   "url": "https://www.xataka.com/feedburner.xml"
+  },
+  {
+   "source": "Eurogamer",
+   "topic": "gaming",
+   "ok": true,
+   "count": 12,
+   "url": "https://www.eurogamer.net/feed"
+  },
+  {
+   "source": "PC Gamer",
+   "topic": "gaming",
+   "ok": true,
+   "count": 12,
+   "url": "https://www.pcgamer.com/rss/"
+  },
+  {
+   "source": "Polygon",
+   "topic": "gaming",
+   "ok": true,
+   "count": 10,
+   "url": "https://www.polygon.com/rss/index.xml"
+  },
+  {
+   "source": "Rock Paper Shotgun",
+   "topic": "gaming",
+   "ok": true,
+   "count": 12,
+   "url": "https://www.rockpapershotgun.com/feed"
+  },
+  {
+   "source": "The Guardian",
+   "topic": "gaming",
+   "ok": true,
+   "count": 7,
+   "url": "https://www.theguardian.com/games/rss"
+  },
+  {
+   "source": "dpa",
+   "topic": "germany",
+   "ok": true,
+   "count": 12,
+   "url": "https://newsfeed.zeit.de/news/index"
+  },
+  {
+   "source": "DW Deutsch",
+   "topic": "germany",
+   "ok": true,
+   "count": 12,
+   "url": "https://rss.dw.com/xml/rss-de-all"
+  },
+  {
+   "source": "DW Germany",
+   "topic": "germany",
+   "ok": true,
+   "count": 7,
+   "url": "https://rss.dw.com/rdf/rss-en-ger"
+  },
+  {
+   "source": "FAZ",
+   "topic": "germany",
+   "ok": true,
+   "count": 12,
+   "url": "https://www.faz.net/rss/aktuell/"
+  },
+  {
+   "source": "Süddeutsche Zeitung",
+   "topic": "germany",
+   "ok": true,
+   "count": 12,
+   "url": "https://rss.sueddeutsche.de/rss/Topthemen"
+  },
+  {
+   "source": "Tagesschau",
+   "topic": "germany",
+   "ok": true,
+   "count": 12,
+   "url": "https://www.tagesschau.de/xml/rss2/"
+  },
+  {
+   "source": "The Local Germany",
+   "topic": "germany",
+   "ok": true,
+   "count": 12,
+   "url": "https://feeds.thelocal.com/rss/de"
+  },
+  {
+   "source": "Japan Today",
+   "topic": "japan",
+   "ok": false,
+   "error": "403 Client Error: Forbidden for url: https://japantoday.com/feed"
+  },
+  {
+   "source": "Kyodo News",
+   "topic": "japan",
+   "ok": true,
+   "count": 12,
+   "url": "https://news.google.com/rss/search?q=site%3Aenglish.kyodonews.net%20when%3A2d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+   "source": "NHK World",
+   "topic": "japan",
+   "ok": true,
+   "count": 12,
+   "url": "https://news.google.com/rss/search?q=site%3Awww3.nhk.or.jp/nhkworld%20when%3A2d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+   "source": "SoraNews24",
+   "topic": "japan",
+   "ok": true,
+   "count": 12,
+   "url": "https://soranews24.com/feed/"
+  },
+  {
+   "source": "Colorado Public Radio",
+   "topic": "local",
+   "ok": true,
+   "count": 10,
+   "url": "https://www.cpr.org/feed/"
+  },
+  {
+   "source": "Summit Daily",
+   "topic": "local",
+   "ok": true,
+   "count": 12,
+   "url": "https://www.summitdaily.com/feed/"
+  },
+  {
+   "source": "CNBC Investing",
+   "topic": "markets",
+   "ok": true,
+   "count": 12,
+   "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=15839069"
+  },
+  {
+   "source": "CNBC Markets",
+   "topic": "markets",
+   "ok": true,
+   "count": 12,
+   "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20409666"
+  },
+  {
+   "source": "Investing.com",
+   "topic": "markets",
+   "ok": true,
+   "count": 10,
+   "url": "https://www.investing.com/rss/news_25.rss"
+  },
+  {
+   "source": "MarketWatch",
+   "topic": "markets",
+   "ok": true,
+   "count": 10,
+   "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories"
+  },
+  {
+   "source": "El Financiero",
+   "topic": "mexico",
+   "ok": true,
+   "count": 12,
+   "url": "https://www.elfinanciero.com.mx/arc/outboundfeeds/rss/?outputType=xml"
+  },
+  {
+   "source": "El País México",
+   "topic": "mexico",
+   "ok": true,
+   "count": 12,
+   "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/mexico/portada"
+  },
+  {
+   "source": "El Universal",
+   "topic": "mexico",
+   "ok": true,
+   "count": 12,
+   "url": "https://www.eluniversal.com.mx/arc/outboundfeeds/rss/?outputType=xml"
+  },
+  {
+   "source": "Mexico News Daily",
+   "topic": "mexico",
+   "ok": true,
+   "count": 10,
+   "url": "https://mexiconewsdaily.com/feed/"
+  },
+  {
+   "source": "Nature",
+   "topic": "science",
+   "ok": true,
+   "count": 12,
+   "url": "https://www.nature.com/nature.rss"
+  },
+  {
+   "source": "NPR Science",
+   "topic": "science",
+   "ok": true,
+   "count": 10,
+   "url": "https://feeds.npr.org/1007/rss.xml"
+  },
+  {
+   "source": "Phys.org",
+   "topic": "science",
+   "ok": true,
+   "count": 12,
+   "url": "https://phys.org/rss-feed/"
+  },
+  {
+   "source": "ScienceDaily",
+   "topic": "science",
+   "ok": true,
+   "count": 12,
+   "url": "https://www.sciencedaily.com/rss/top/science.xml"
+  },
+  {
+   "source": "Spektrum",
+   "topic": "science",
+   "ok": true,
+   "count": 12,
+   "url": "https://www.spektrum.de/alias/rss/spektrum-de-rss-feed/996406"
+  },
+  {
+   "source": "The Guardian",
+   "topic": "science",
+   "ok": true,
+   "count": 12,
+   "url": "https://www.theguardian.com/science/rss"
+  },
+  {
+   "source": "NASA",
+   "topic": "space",
+   "ok": true,
+   "count": 10,
+   "url": "https://www.nasa.gov/news-release/feed/"
+  },
+  {
+   "source": "Space.com",
+   "topic": "space",
+   "ok": true,
+   "count": 12,
+   "url": "https://www.space.com/feeds/all"
+  },
+  {
+   "source": "SpaceNews",
+   "topic": "space",
+   "ok": true,
+   "count": 11,
+   "url": "https://spacenews.com/feed/"
+  },
+  {
+   "source": "De Ware Tijd",
+   "topic": "suriname",
+   "ok": true,
+   "count": 10,
+   "url": "https://dwtonline.com/feed/"
+  },
+  {
+   "source": "Google News",
+   "topic": "suriname",
+   "ok": true,
+   "count": 12,
+   "url": "https://news.google.com/rss/search?q=Suriname%20when%3A2d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+   "source": "Starnieuws",
+   "topic": "suriname",
+   "ok": true,
+   "count": 12,
+   "url": "https://www.starnieuws.com/rss/starnieuws.rss"
+  },
+  {
+   "source": "Suriname Herald",
+   "topic": "suriname",
+   "ok": true,
+   "count": 10,
+   "url": "https://www.srherald.com/feed/"
+  },
+  {
+   "source": "Waterkant",
+   "topic": "suriname",
+   "ok": false,
+   "error": "403 Client Error: Forbidden for url: https://www.waterkant.net/feed/"
+  },
+  {
+   "source": "Ars Technica",
+   "topic": "tech",
+   "ok": true,
+   "count": 12,
+   "url": "https://feeds.arstechnica.com/arstechnica/index"
+  },
+  {
+   "source": "heise online",
+   "topic": "tech",
+   "ok": true,
+   "count": 12,
+   "url": "https://www.heise.de/rss/heise-atom.xml"
+  },
+  {
+   "source": "MIT Technology Review",
+   "topic": "tech",
+   "ok": true,
+   "count": 10,
+   "url": "https://www.technologyreview.com/feed/"
+  },
+  {
+   "source": "The Guardian",
+   "topic": "tech",
+   "ok": true,
+   "count": 12,
+   "url": "https://www.theguardian.com/technology/rss"
+  },
+  {
+   "source": "The Verge",
+   "topic": "tech",
+   "ok": true,
+   "count": 10,
+   "url": "https://www.theverge.com/rss/index.xml"
+  },
+  {
+   "source": "Wired",
+   "topic": "tech",
+   "ok": true,
+   "count": 12,
+   "url": "https://www.wired.com/feed/rss"
+  },
+  {
+   "source": "NPR News",
+   "topic": "us",
+   "ok": true,
+   "count": 10,
+   "url": "https://feeds.npr.org/1001/rss.xml"
+  },
+  {
+   "source": "NPR Politics",
+   "topic": "us",
+   "ok": true,
+   "count": 10,
+   "url": "https://feeds.npr.org/1014/rss.xml"
+  },
+  {
+   "source": "The Atlantic",
+   "topic": "us",
+   "ok": true,
+   "count": 12,
+   "url": "https://www.theatlantic.com/feed/all/"
+  },
+  {
+   "source": "The Guardian",
+   "topic": "us",
+   "ok": true,
+   "count": 12,
+   "url": "https://www.theguardian.com/us-news/rss"
+  },
+  {
+   "source": "USA Today",
+   "topic": "us",
+   "ok": true,
+   "count": 12,
+   "url": "https://news.google.com/rss/search?q=site%3Ausatoday.com%20when%3A1d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+   "source": "Yahoo News",
+   "topic": "us",
+   "ok": true,
+   "count": 12,
+   "url": "https://news.google.com/rss/search?q=site%3Ayahoo.com%20when%3A1d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+   "source": "AFP",
+   "topic": "world",
+   "ok": true,
+   "count": 12,
+   "url": "https://news.google.com/rss/search?q=AFP%20when%3A1d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+   "source": "Al Jazeera",
+   "topic": "world",
+   "ok": true,
+   "count": 12,
+   "url": "https://www.aljazeera.com/xml/rss/all.xml"
+  },
+  {
+   "source": "BBC Mundo",
+   "topic": "world",
+   "ok": true,
+   "count": 12,
+   "url": "https://feeds.bbci.co.uk/mundo/rss.xml"
+  },
+  {
+   "source": "BBC World",
+   "topic": "world",
+   "ok": true,
+   "count": 12,
+   "url": "https://feeds.bbci.co.uk/news/world/rss.xml"
+  },
+  {
+   "source": "CNN",
+   "topic": "world",
+   "ok": true,
+   "count": 12,
+   "url": "http://rss.cnn.com/rss/edition_world.rss"
+  },
+  {
+   "source": "Der Spiegel",
+   "topic": "world",
+   "ok": true,
+   "count": 12,
+   "url": "https://www.spiegel.de/ausland/index.rss"
+  },
+  {
+   "source": "DW",
+   "topic": "world",
+   "ok": true,
+   "count": 12,
+   "url": "https://rss.dw.com/rdf/rss-en-world"
+  },
+  {
+   "source": "DW Español",
+   "topic": "world",
+   "ok": true,
+   "count": 12,
+   "url": "https://rss.dw.com/rdf/rss-sp-all"
+  },
+  {
+   "source": "ISW",
+   "topic": "world",
+   "ok": true,
+   "count": 12,
+   "url": "https://news.google.com/rss/search?q=site%3Aunderstandingwar.org&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+   "source": "NPR World",
+   "topic": "world",
+   "ok": true,
+   "count": 10,
+   "url": "https://feeds.npr.org/1004/rss.xml"
+  },
+  {
+   "source": "The Guardian",
+   "topic": "world",
+   "ok": true,
+   "count": 12,
+   "url": "https://www.theguardian.com/world/rss"
+  }
+ ]
+}
