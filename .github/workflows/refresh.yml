@@ -38,6 +38,11 @@ jobs:
           git add status.json
           git diff --cached --quiet || git commit -m "Refresh $(date -u +%FT%RZ)"
           git push || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: news
+          path: site/news.json
+          retention-days: 3
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -57,9 +57,7 @@ def fetch(feed):
                 link = e.get("link")
                 if google and " - " in title:
                     title = title.rsplit(" - ", 1)[0].strip()   # drop the " - Outlet" tail
-                    if title.startswith("-"):                     # Google sometimes loses the headline
-                        continue
-                if not title or not link or link in seen:
+                if not title or title[0] in "-–—|" or not link or link in seen:   # lost headline
                     continue
                 seen.add(link)
                 summary = "" if google else shorten(clean(e.get("summary") or e.get("description")))
