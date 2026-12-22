@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T16:43:19+00:00",
+ "generated": "2026-12-22T23:02:01+00:00",
  "feeds": [
   {
    "source": "BBC Business",
@@ -158,8 +158,9 @@
   {
    "source": "The Local Germany",
    "topic": "germany",
-   "ok": false,
-   "error": "403 Client Error: Forbidden for url: https://www.thelocal.de/feeds/rss.php"
+   "ok": true,
+   "count": 12,
+   "url": "https://feeds.thelocal.com/rss/de"
   },
   {
    "source": "Japan Today",
@@ -171,16 +172,15 @@
   {
    "source": "Kyodo News",
    "topic": "japan",
-   "ok": true,
-   "count": 12,
-   "url": "https://news.google.com/rss/search?q=site%3Aenglish.kyodonews.net%20when%3A2d&hl=en-US&gl=US&ceid=US:en"
+   "ok": false,
+   "error": "429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site%3Aenglish.kyodonews.net%20when%3A2d&hl=en-US&gl=US&ceid=US:en"
   },
   {
    "source": "NHK World",
    "topic": "japan",
    "ok": true,
    "count": 12,
-   "url": "https://news.google.com/rss/search?q=site%3Awww3.nhk.or.jp/nhkworld%20when%3A2d&hl=en-US&gl=US&ceid=US:en"
+   "url": "https://news.google.com/rss/search?q=NHK%20World%20when%3A1d&hl=en-US&gl=US&ceid=US:en"
   },
   {
    "source": "SoraNews24",
@@ -326,7 +326,7 @@
    "source": "SpaceNews",
    "topic": "space",
    "ok": true,
-   "count": 11,
+   "count": 12,
    "url": "https://spacenews.com/feed/"
   },
   {
@@ -339,9 +339,8 @@
   {
    "source": "Google News",
    "topic": "suriname",
-   "ok": true,
-   "count": 12,
-   "url": "https://news.google.com/rss/search?q=Suriname%20when%3A2d&hl=en-US&gl=US&ceid=US:en"
+   "ok": false,
+   "error": "429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=Suriname%20when%3A2d&hl=en-US&gl=US&ceid=US:en"
   },
   {
    "source": "Starnieuws",
