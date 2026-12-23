@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T13:43:23+00:00",
+ "generated": "2026-12-23T20:39:25+00:00",
  "feeds": [
   {
    "source": "BBC Business",
@@ -46,8 +46,9 @@
   {
    "source": "Engadget",
    "topic": "gadgets",
-   "ok": false,
-   "error": "feed had no stories"
+   "ok": true,
+   "count": 12,
+   "url": "https://www.engadget.com/rss.xml"
   },
   {
    "source": "Gizmodo",
@@ -493,7 +494,7 @@
    "source": "DW",
    "topic": "world",
    "ok": true,
-   "count": 11,
+   "count": 12,
    "url": "https://rss.dw.com/rdf/rss-en-world"
   },
   {
