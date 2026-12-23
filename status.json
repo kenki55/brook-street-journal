@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T23:02:01+00:00",
+ "generated": "2026-12-23T05:56:48+00:00",
  "feeds": [
   {
    "source": "BBC Business",
@@ -172,15 +172,16 @@
   {
    "source": "Kyodo News",
    "topic": "japan",
-   "ok": false,
-   "error": "429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site%3Aenglish.kyodonews.net%20when%3A2d&hl=en-US&gl=US&ceid=US:en"
+   "ok": true,
+   "count": 12,
+   "url": "https://news.google.com/rss/search?q=site%3Aenglish.kyodonews.net%20when%3A2d&hl=en-US&gl=US&ceid=US:en"
   },
   {
    "source": "NHK World",
    "topic": "japan",
    "ok": true,
    "count": 12,
-   "url": "https://news.google.com/rss/search?q=NHK%20World%20when%3A1d&hl=en-US&gl=US&ceid=US:en"
+   "url": "https://news.google.com/rss/search?q=site%3Awww3.nhk.or.jp/nhkworld%20when%3A2d&hl=en-US&gl=US&ceid=US:en"
   },
   {
    "source": "SoraNews24",
@@ -326,7 +327,7 @@
    "source": "SpaceNews",
    "topic": "space",
    "ok": true,
-   "count": 12,
+   "count": 11,
    "url": "https://spacenews.com/feed/"
   },
   {
@@ -339,8 +340,9 @@
   {
    "source": "Google News",
    "topic": "suriname",
-   "ok": false,
-   "error": "429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=Suriname%20when%3A2d&hl=en-US&gl=US&ceid=US:en"
+   "ok": true,
+   "count": 12,
+   "url": "https://news.google.com/rss/search?q=Suriname%20when%3A2d&hl=en-US&gl=US&ceid=US:en"
   },
   {
    "source": "Starnieuws",
