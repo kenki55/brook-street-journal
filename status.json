@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T20:39:25+00:00",
+ "generated": "2026-12-24T01:27:24+00:00",
  "feeds": [
   {
    "source": "BBC Business",
@@ -131,7 +131,7 @@
    "source": "DW Germany",
    "topic": "germany",
    "ok": true,
-   "count": 10,
+   "count": 11,
    "url": "https://rss.dw.com/rdf/rss-en-ger"
   },
   {
