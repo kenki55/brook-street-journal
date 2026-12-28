@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T19:43:09+00:00",
+ "generated": "2026-12-28T01:03:28+00:00",
  "feeds": [
   {
    "source": "BBC Business",
@@ -264,7 +264,7 @@
    "source": "IFLScience",
    "topic": "science",
    "ok": true,
-   "count": 6,
+   "count": 5,
    "url": "https://news.google.com/rss/search?q=site%3Aiflscience.com%20when%3A2d&hl=en-US&gl=US&ceid=US:en"
   },
   {
