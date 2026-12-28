@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T01:03:28+00:00",
+ "generated": "2026-12-28T11:22:03+00:00",
  "feeds": [
   {
    "source": "BBC Business",
@@ -264,7 +264,7 @@
    "source": "IFLScience",
    "topic": "science",
    "ok": true,
-   "count": 5,
+   "count": 2,
    "url": "https://news.google.com/rss/search?q=site%3Aiflscience.com%20when%3A2d&hl=en-US&gl=US&ceid=US:en"
   },
   {
@@ -332,8 +332,9 @@
   {
    "source": "De Ware Tijd",
    "topic": "suriname",
-   "ok": false,
-   "error": "500 Server Error: Internal Server Error for url: https://dwtonline.com/feed/"
+   "ok": true,
+   "count": 10,
+   "url": "https://dwtonline.com/feed/"
   },
   {
    "source": "Google News",
@@ -451,7 +452,7 @@
    "topic": "world",
    "ok": true,
    "count": 12,
-   "url": "https://news.google.com/rss/search?q=AFP%20when%3A1d&hl=en-US&gl=US&ceid=US:en"
+   "url": "https://news.google.com/rss/search?q=source%3AAFP%20when%3A1d&hl=en-US&gl=US&ceid=US:en"
   },
   {
    "source": "Al Jazeera",
