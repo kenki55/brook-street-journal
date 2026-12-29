@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T07:00:30+00:00",
+ "generated": "2026-12-29T17:14:20+00:00",
  "feeds": [
   {
    "source": "BBC Business",
@@ -264,14 +264,15 @@
    "source": "IFLScience",
    "topic": "science",
    "ok": true,
-   "count": 9,
+   "count": 12,
    "url": "https://news.google.com/rss/search?q=site%3Aiflscience.com%20when%3A2d&hl=en-US&gl=US&ceid=US:en"
   },
   {
    "source": "Nature",
    "topic": "science",
-   "ok": false,
-   "error": "503 Server Error: Backend is unhealthy for url: https://www.nature.com/nature.rss"
+   "ok": true,
+   "count": 12,
+   "url": "https://www.nature.com/nature.rss"
   },
   {
    "source": "NPR Science",
@@ -360,8 +361,9 @@
   {
    "source": "Waterkant",
    "topic": "suriname",
-   "ok": false,
-   "error": "feed had no stories"
+   "ok": true,
+   "count": 8,
+   "url": "https://www.waterkant.net/feed/"
   },
   {
    "source": "Ars Technica",
